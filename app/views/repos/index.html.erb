@@ -1,0 +1,26 @@
+<div class="repos-index">
+    <h1> Github Repositories Search</h1>
+
+    <%= form_with url: repos_index_path, method: :get, local: true do |f| %>
+        <%= f.label :username, "Github Username:" %>
+        <%= f.text_field :username, placeholder: "Enter username", value: params[:username] %>
+        <%= f.submit "Search" %>
+    <% end %>
+
+    <% if @repos.any? %>
+        <div class="repos-list">
+        <h2>Repositories for <%= params[:username] %></h2>
+        <% @repos.each do |repo| %>
+            <div class="repo-card">
+            <h3><%= link_to repo['name'], repo['url'], target: '_blank' %></h3>
+            <p class="description"><%= repo['description'] || 'No description' %></p>
+            <p class="updated-at">
+                Last updated: <%= Time.parse(repo['updatedAt']).strftime('%B %d, %Y') %>
+            </p>
+            </div>
+        <% end %>
+        </div>
+    <% elsif params[:username].present? %>
+        <p>No repositories found for <%= params[:username] %>.</p>
+    <% end %>
+  </div>
